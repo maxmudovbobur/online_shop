@@ -29,26 +29,20 @@ const Contact = () => {
     { value: 'urgent', label: 'Shoshilinch', color: '#dc3545' }
   ];
 
+  // NAMANGAN MARKAZI - barcha ma'lumotlar Namanganga o'zgartirildi
   const departments = [
-    { name: 'Mijozlar Xizmati', email: 'support@agromarket.uz', phone: '+998 90 123 45 67', icon: '👥' },
-    { name: 'Savdo Bo\'limi', email: 'sales@agromarket.uz', phone: '+998 90 234 56 78', icon: '💰' },
-    { name: 'Texnik Yordam', email: 'tech@agromarket.uz', phone: '+998 90 345 67 89', icon: '🔧' },
-    { name: 'Hamkorlik', email: 'partnership@agromarket.uz', phone: '+998 90 456 78 90', icon: '🤝' }
+    { name: 'Mijozlar Xizmati', email: 'boburjonmaxmudov5@gmail.com', phone: '+998 90 123 45 67', icon: '👥' },
+    { name: 'Savdo Bo\'limi', email: 'boburjonmaxmudov5@gmail.com', phone: '+998 90 234 56 78', icon: '💰' },
+    { name: 'Texnik Yordam', email: 'boburjonmaxmudov5@gmail.com', phone: '+998 90 345 67 89', icon: '🔧' },
+    { name: 'Hamkorlik', email: 'boburjonmaxmudov5@gmail.com', phone: '+998 90 456 78 90', icon: '🤝' }
   ];
 
   const faqs = [
-    {
-      question: "Qanday qilib buyurtma berish mumkin?",
-      answer: "Saytimiz orqali mahsulot tanlang, savatga qo'shing va to'lov qiling."
-    },
-    {
-      question: "Yetkazib berish qancha vaqt oladi?",
-      answer: "Toshkent bo'ylab 24 soat, viloyatlarga 2-3 ish kuni ichida."
-    },
-    {
-      question: "To'lov usullari qanday?",
-      answer: "Naqd pul, karta, Payme, Click va boshqa mobil to'lov tizimlari."
-    }
+    { question: "Namangan AgroMarket qanday ishlaydi?", answer: "Namangan AgroMarket - Namangan shahrining eng yirik agro platformasi. Siz saytimiz orqali mahsulot tanlab, sotib olishingiz mumkin." },
+    { question: "Namanganga yetkazib berish qancha vaqt oladi?", answer: "Namangan shahri bo'ylab 24 soat ichida, Namangan viloyatiga 1-2 ish kuni ichida yetkazib beriladi." },
+    { question: "To'lov usullari qanday?", answer: "Naqd pul, karta, Payme, Click va boshqa mobil to'lov tizimlari orqali to'lashingiz mumkin." },
+    { question: "Namangan mahsulotlarini qanday tan olaman?", answer: "Mahsulotlar ustida '🌾 Namangan' belgisi bo'ladi. Bu mahsulotlar Namangan viloyatida yetishtirilgan." },
+    { question: "Chegirmalar qanday olinadi?", answer: "Namangan mahsulotlariga 10% chegirma mavjud. Yangi mijozlar uchun birinchi xaridga 15% chegirma." }
   ];
 
   const handleChange = (e) => {
@@ -58,24 +52,49 @@ const Contact = () => {
     });
   };
 
+  // BACKEND API - ORIGINAL O'ZGARTIRILMAGAN
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitStatus(null);
     
-    // Simulate API call
     try {
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      setSubmitStatus('success');
-      setFormData({ 
-        name: '', 
-        email: '', 
-        phone: '', 
-        subject: '', 
-        message: '',
-        contactMethod: 'email',
-        urgency: 'normal'
+      const res = await fetch("http://localhost:2004/cont/create", {
+        method: "POST",
+        headers: { 
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          message: `Mavzu: ${formData.subject}\nAloqa usuli: ${formData.contactMethod}\nMuhimlik: ${formData.urgency}\n\nXabar: ${formData.message}`
+        })
       });
+
+      if (res.ok) {
+        const result = await res.json();
+        setSubmitStatus('success');
+        setFormData({ 
+          name: '', 
+          email: '', 
+          phone: '', 
+          subject: '', 
+          message: '',
+          contactMethod: 'email',
+          urgency: 'normal'
+        });
+      } else {
+        const errorText = await res.text();
+        try {
+          const errorResult = JSON.parse(errorText);
+          throw new Error(errorResult.message || "Xabar yuborishda xatolik!");
+        } catch {
+          throw new Error("Xabar yuborishda xatolik!");
+        }
+      }
     } catch (error) {
+      console.error("Contact error:", error);
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -84,8 +103,7 @@ const Contact = () => {
   };
 
   const openMap = () => {
-    // Google Maps link
-    window.open('https://maps.google.com/?q=Toshkent+Yunusobod', '_blank');
+    window.open('https://maps.google.com/?q=Namangan+Markaziy+Bozor', '_blank');
   };
 
   const makeCall = (phoneNumber) => {
@@ -97,148 +115,168 @@ const Contact = () => {
   };
 
   return (
-    <div className="contact-page">
-      <div className="container">
-        {/* Hero Section */}
-        <div className="contact-hero">
-          <h1>Biz bilan Bog'laning</h1>
-          <p>Har qanday savol yoki taklifingiz bo'lsa, bizga murojaat qiling</p>
-          <div className="hero-stats">
-            <div className="stat">
-              <div className="stat-number">24/7</div>
-              <div className="stat-label">Qo'llab-quvvatlash</div>
+    <div className="contact-page-namangan">
+      {/* Background Pattern */}
+      <div className="contact-bg-pattern"></div>
+      
+      <div className="contact-container">
+        {/* Hero Section - NAMANGAN MARKAZI */}
+        <div className="contact-hero-namangan">
+          <div className="hero-badge">
+            <span className="badge-icon">🌾</span>
+            Namangan AgroMarket
+          </div>
+          <h1>Biz bilan <span className="highlight">Bog'laning</span></h1>
+          <p>Savol, taklif yoki hamkorlik uchun bizga murojaat qiling</p>
+          <div className="hero-stats-namangan">
+            <div className="stat-card-namangan">
+              <span className="stat-value">24/7</span>
+              <span className="stat-label">Qo'llab-quvvatlash</span>
             </div>
-            <div className="stat">
-              <div className="stat-number">15 min</div>
-              <div className="stat-label">O'rtacha javob vaqti</div>
+            <div className="stat-card-namangan">
+              <span className="stat-value">15 min</span>
+              <span className="stat-label">Javob vaqti</span>
             </div>
-            <div className="stat">
-              <div className="stat-number">98%</div>
-              <div className="stat-label">Mijozlar qoniqishi</div>
+            <div className="stat-card-namangan">
+              <span className="stat-value">98%</span>
+              <span className="stat-label">Mijozlar qoniqishi</span>
+            </div>
+            <div className="stat-card-namangan">
+              <span className="stat-value">120+</span>
+              <span className="stat-label">Fermerlar</span>
             </div>
           </div>
         </div>
 
-        <div className="contact-content">
-          {/* Contact Information */}
-          <div className="contact-info-section">
-            <h2>📞 Aloqa Ma'lumotlari</h2>
+        <div className="contact-main-content">
+          {/* Contact Information - NAMANGAN */}
+          <div className="contact-info-namangan">
+            <div className="info-header">
+              <h2>📞 Aloqa Ma'lumotlari</h2>
+              <p>Namangan ofisimiz 24/7 ishlaydi</p>
+            </div>
             
-            <div className="contact-actions">
-              <button className="action-btn primary" onClick={openMap}>
+            <div className="contact-actions-namangan">
+              <button className="action-btn-namangan primary" onClick={openMap}>
                 🗺️ Xaritada Ko'rsatish
               </button>
-              <button className="action-btn secondary" onClick={() => makeCall('+998901234567')}>
+              <button className="action-btn-namangan secondary" onClick={() => makeCall('+998901234567')}>
                 📞 Qo'ng'iroq Qilish
               </button>
             </div>
 
-            <div className="contact-details">
-              <div className="contact-item">
-                <div className="contact-icon">📍</div>
-                <div>
+            <div className="contact-details-namangan">
+              <div className="contact-item-namangan">
+                <div className="contact-icon-namangan">📍</div>
+                <div className="contact-info-namangan">
                   <h3>Manzil</h3>
-                  <p>Toshkent shahar, Yunusobod tumani</p>
-                  <button className="map-link" onClick={openMap}>
+                  <p>Namangan shahar, Markaziy Agro Hub</p>
+                  <p className="address-detail">Bobur ko'chasi, 123-uy</p>
+                  <button className="map-link-namangan" onClick={openMap}>
                     Xaritada ko'rish →
                   </button>
                 </div>
               </div>
               
-              <div className="contact-item">
-                <div className="contact-icon">📞</div>
-                <div>
+              <div className="contact-item-namangan">
+                <div className="contact-icon-namangan">📞</div>
+                <div className="contact-info-namangan">
                   <h3>Telefon</h3>
-                  <p 
-                    className="clickable" 
-                    onClick={() => makeCall('+998901234567')}
-                  >
-                    +998 90 123 45 67
+                  <p className="clickable-namangan" onClick={() => makeCall('+998901234567')}>
+                    +998 93 008 74 40
                   </p>
-                  <p 
-                    className="clickable" 
-                    onClick={() => makeCall('+998712345678')}
-                  >
-                    +998 71 234 56 78
+                  <p className="clickable-namangan" onClick={() => makeCall('+998712345678')}>
+                    +998 93 228 33 63
                   </p>
+                  <p className="small-note">Namangan (asosiy ofis)</p>
                 </div>
               </div>
               
-              <div className="contact-item">
-                <div className="contact-icon">📧</div>
-                <div>
+              <div className="contact-item-namangan">
+                <div className="contact-icon-namangan">📧</div>
+                <div className="contact-info-namangan">
                   <h3>Email</h3>
-                  <p 
-                    className="clickable" 
-                    onClick={() => sendEmail('info@agromarket.uz')}
-                  >
+                  <p className="clickable-namangan" onClick={() => sendEmail('boburjonmaxmudov5@gmail.com')}>
+                    boburjonmaxmudov5@gmail.com
+                  </p>
+                  <p className="clickable-namangan" onClick={() => sendEmail('info@agromarket.uz')}>
                     info@agromarket.uz
                   </p>
-                  <p 
-                    className="clickable" 
-                    onClick={() => sendEmail('support@agromarket.uz')}
-                  >
-                    support@agromarket.uz
-                  </p>
+                  <p className="small-note">24/7 javob beramiz</p>
                 </div>
               </div>
               
-              <div className="contact-item">
-                <div className="contact-icon">🕒</div>
-                <div>
+              <div className="contact-item-namangan">
+                <div className="contact-icon-namangan">🕒</div>
+                <div className="contact-info-namangan">
                   <h3>Ish vaqti</h3>
                   <p><strong>Dushanba - Juma:</strong> 08:00 - 20:00</p>
-                  <p><strong>Shanba - Yakshanba:</strong> 09:00 - 18:00</p>
+                  <p><strong>Shanba:</strong> 09:00 - 18:00</p>
+                  <p><strong>Yakshanba:</strong> 09:00 - 15:00</p>
                 </div>
               </div>
             </div>
 
-            {/* Departments */}
-            <div className="departments-section">
+            {/* Departments - NAMANGAN */}
+            <div className="departments-namangan">
               <h3>👥 Bo'limlar</h3>
-              <div className="departments-grid">
+              <div className="departments-grid-namangan">
                 {departments.map((dept, index) => (
-                  <div key={index} className="department-card">
-                    <div className="dept-icon">{dept.icon}</div>
+                  <div key={index} className="department-card-namangan">
+                    <div className="dept-icon-namangan">{dept.icon}</div>
                     <h4>{dept.name}</h4>
-                    <p 
-                      className="clickable" 
-                      onClick={() => sendEmail(dept.email)}
-                    >
+                    <p className="clickable-namangan" onClick={() => sendEmail(dept.email)}>
                       {dept.email}
                     </p>
-                    <p 
-                      className="clickable" 
-                      onClick={() => makeCall(dept.phone)}
-                    >
+                    <p className="clickable-namangan" onClick={() => makeCall(dept.phone)}>
                       {dept.phone}
                     </p>
                   </div>
                 ))}
               </div>
             </div>
+
+            {/* Namangan Badge */}
+            <div className="namangan-badge-contact">
+              <span>🌾</span>
+              <div>
+                <strong>Namangan AgroMarket</strong>
+                <p>O'zbekistonning global agro markazi</p>
+              </div>
+            </div>
           </div>
 
-          {/* Contact Form */}
-          <div className="contact-form-section">
-            <h2>✉️ Xabar Qoldiring</h2>
+          {/* Contact Form - NAMANGAN */}
+          <div className="contact-form-namangan">
+            <div className="form-header-namangan">
+              <h2>✉️ Xabar Qoldiring</h2>
+              <p>Biz sizga 15 daqiqa ichida javob beramiz</p>
+            </div>
             
             {submitStatus === 'success' && (
-              <div className="success-message">
-                ✅ Xabaringiz muvaffaqiyatli yuborildi! Tez orada siz bilan bog'lanamiz.
+              <div className="success-message-namangan">
+                <span className="success-icon">✅</span>
+                <div>
+                  <strong>Xabaringiz muvaffaqiyatli yuborildi!</strong>
+                  <p>Tez orada siz bilan bog'lanamiz.</p>
+                </div>
               </div>
             )}
             
             {submitStatus === 'error' && (
-              <div className="error-message">
-                ❌ Xatolik yuz berdi. Iltimos, qaytadan urinib ko'ring.
+              <div className="error-message-namangan">
+                <span className="error-icon">❌</span>
+                <div>
+                  <strong>Xatolik yuz berdi!</strong>
+                  <p>Iltimos, qaytadan urinib ko'ring.</p>
+                </div>
               </div>
             )}
 
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <div className="form-row">
-                <div className="form-group">
-                  <label>Ismingiz *</label>
+            <form className="contact-form-namangan-form" onSubmit={handleSubmit}>
+              <div className="form-row-namangan">
+                <div className="form-group-namangan">
+                  <label>👤 Ismingiz *</label>
                   <input
                     type="text"
                     name="name"
@@ -249,8 +287,8 @@ const Contact = () => {
                   />
                 </div>
                 
-                <div className="form-group">
-                  <label>Email *</label>
+                <div className="form-group-namangan">
+                  <label>📧 Email *</label>
                   <input
                     type="email"
                     name="email"
@@ -262,20 +300,20 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div className="form-row">
-                <div className="form-group">
-                  <label>Telefon</label>
+              <div className="form-row-namangan">
+                <div className="form-group-namangan">
+                  <label>📞 Telefon</label>
                   <input
                     type="tel"
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    placeholder="+998 XX XXX XX XX"
+                    placeholder="+998 93 008 74 40"
                   />
                 </div>
                 
-                <div className="form-group">
-                  <label>Mavzu</label>
+                <div className="form-group-namangan">
+                  <label>📝 Mavzu</label>
                   <input
                     type="text"
                     name="subject"
@@ -286,11 +324,11 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div className="form-group">
-                <label>Aloqa usuli</label>
-                <div className="contact-methods">
+              <div className="form-group-namangan">
+                <label>💬 Aloqa usuli</label>
+                <div className="contact-methods-namangan">
                   {contactMethods.map(method => (
-                    <label key={method.value} className="method-option">
+                    <label key={method.value} className={`method-option-namangan ${formData.contactMethod === method.value ? 'active' : ''}`}>
                       <input
                         type="radio"
                         name="contactMethod"
@@ -298,18 +336,18 @@ const Contact = () => {
                         checked={formData.contactMethod === method.value}
                         onChange={handleChange}
                       />
-                      <span className="method-icon">{method.icon}</span>
-                      <span className="method-label">{method.label}</span>
+                      <span className="method-icon-namangan">{method.icon}</span>
+                      <span className="method-label-namangan">{method.label}</span>
                     </label>
                   ))}
                 </div>
               </div>
 
-              <div className="form-group">
-                <label>Muhimlik darajasi</label>
-                <div className="urgency-levels">
+              <div className="form-group-namangan">
+                <label>⚠️ Muhimlik darajasi</label>
+                <div className="urgency-levels-namangan">
                   {urgencyLevels.map(level => (
-                    <label key={level.value} className="urgency-option">
+                    <label key={level.value} className={`urgency-option-namangan ${formData.urgency === level.value ? 'active' : ''}`}>
                       <input
                         type="radio"
                         name="urgency"
@@ -317,18 +355,15 @@ const Contact = () => {
                         checked={formData.urgency === level.value}
                         onChange={handleChange}
                       />
-                      <span 
-                        className="urgency-dot" 
-                        style={{backgroundColor: level.color}}
-                      ></span>
-                      <span className="urgency-label">{level.label}</span>
+                      <span className="urgency-dot-namangan" style={{backgroundColor: level.color}}></span>
+                      <span className="urgency-label-namangan">{level.label}</span>
                     </label>
                   ))}
                 </div>
               </div>
               
-              <div className="form-group">
-                <label>Xabar *</label>
+              <div className="form-group-namangan">
+                <label>📝 Xabar *</label>
                 <textarea
                   name="message"
                   value={formData.message}
@@ -337,57 +372,87 @@ const Contact = () => {
                   rows="6"
                   placeholder="Xabaringizni batafsil yozing..."
                 ></textarea>
-                <div className="char-count">
-                  {formData.message.length}/1000
+                <div className="char-count-namangan">
+                  {formData.message.length} / 1000
                 </div>
               </div>
               
               <button 
                 type="submit" 
-                className="submit-btn"
+                className="submit-btn-namangan"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
                   <>
-                    <div className="loading-spinner"></div>
+                    <span className="loading-spinner-namangan"></span>
                     Yuborilmoqda...
                   </>
                 ) : (
-                  'Xabarni Yuborish'
+                  <>
+                    <span>✉️</span>
+                    Xabarni Yuborish
+                  </>
                 )}
               </button>
             </form>
           </div>
         </div>
 
-        {/* FAQ Section */}
-        <div className="faq-section">
-          <h2>❓ Ko'p Beriladigan Savollar</h2>
-          <div className="faq-grid">
+        {/* FAQ Section - NAMANGAN */}
+        <div className="faq-section-namangan">
+          <div className="faq-header-namangan">
+            <h2>❓ Ko'p Beriladigan Savollar</h2>
+            <p>Namangan AgroMarket haqida tez-tez so'raladigan savollar</p>
+          </div>
+          <div className="faq-grid-namangan">
             {faqs.map((faq, index) => (
-              <div key={index} className="faq-item">
-                <h4>{faq.question}</h4>
-                <p>{faq.answer}</p>
+              <div key={index} className="faq-item-namangan">
+                <div className="faq-question">
+                  <span className="faq-icon">❓</span>
+                  <h4>{faq.question}</h4>
+                </div>
+                <p className="faq-answer">{faq.answer}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Live Support */}
-        <div className="live-support-section">
-          <div className="support-card">
-            <div className="support-icon">💬</div>
-            <div className="support-content">
+        {/* Live Support - NAMANGAN */}
+        <div className="live-support-namangan">
+          <div className="support-card-namangan">
+            <div className="support-icon-namangan">💬</div>
+            <div className="support-content-namangan">
               <h3>Onlayn Yordam</h3>
               <p>24/7 onlayn chat orqali tez yordam oling</p>
-              <div className="support-status">
-                <span className="status-dot online"></span>
-                Operatorlar mavjud
+              <div className="support-status-namangan">
+                <span className="status-dot-namangan online"></span>
+                3 operator online
               </div>
             </div>
-            <button className="chat-btn">
-              Chatni Boshlash
+            <button className="chat-btn-namangan">
+              Chatni Boshlash →
             </button>
+          </div>
+        </div>
+
+        {/* FOOTER */}
+        <div className="contact-footer-namangan">
+          <div className="footer-content-namangan">
+            <div className="footer-brand-namangan">
+              <span>🌾</span>
+              <div>
+                <strong>AgroMarket Namangan</strong>
+                <p>O'zbekistonning global agro markazi</p>
+              </div>
+            </div>
+            <div className="footer-links-namangan">
+              <span>📞 +998 90 123 45 67</span>
+              <span>✉️ boburjonmaxmudov5@gmail.com</span>
+              <span>📍 Namangan, O'zbekiston</span>
+            </div>
+            <div className="footer-copyright-namangan">
+              © 2024 AgroMarket Namangan. Barcha huquqlar himoyalangan.
+            </div>
           </div>
         </div>
       </div>

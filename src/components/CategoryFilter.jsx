@@ -1,61 +1,39 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import '../styles/CategoryFilter.css';
 
 const CategoryFilter = ({ selectedCategory, onCategoryChange, showFilters = false }) => {
+  const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [priceRange, setPriceRange] = useState([0, 100]);
   const [sortBy, setSortBy] = useState('default');
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
 
-  const categories = [
-    { 
-      name: 'Hammasi', 
-      icon: '🏠', 
-      count: 33,
-      description: 'Barcha mahsulotlar'
-    },
-    { 
-      name: 'Sabzavotlar', 
-      icon: '🥕', 
-      count: 6,
-      description: 'Yangi sabzavotlar'
-    },
-    { 
-      name: 'Mevalar', 
-      icon: '🍎', 
-      count: 6,
-      description: 'Tabiiy mevalar'
-    },
-    { 
-      name: 'Gʻalla', 
-      icon: '🌾', 
-      count: 6,
-      description: 'Sifatli gʻalla'
-    },
-    { 
-      name: 'Sut mahsulotlari', 
-      icon: '🥛', 
-      count: 3,
-      description: 'Tabiiy sut mahsulotlari'
-    },
-    { 
-      name: 'Goʻsht mahsulotlari', 
-      icon: '🥩', 
-      count: 6,
-      description: 'Yangı goʻsht mahsulotlari'
-    },
-    { 
-      name: 'Yongʻoqlar', 
-      icon: '🥜', 
-      count: 3,
-      description: 'Quritilgan yongʻoqlar'
-    },
-    { 
-      name: 'Asal mahsulotlari', 
-      icon: '🍯', 
-      count: 3,
-      description: 'Tabiiy asal'
+  // Backenddan kategoriyalarni olish
+  useEffect(() => {
+    fetchCategories();
+  }, []);
+
+  const fetchCategories = async () => {
+    try {
+      setLoading(true);
+      const res = await fetch("http://localhost:2004/cate/getCategory");
+      
+      if (res.ok) {
+        const result = await res.json();
+        setCategories(result);
+      } else {
+        throw new Error('Kategoriyalarni yuklab boʻlmadi');
+      }
+    } catch (error) {
+      console.error('Kategoriya xatosi:', error);
+      setError(error.message);
+      // Agar backenddan olinmasa, faqat "Hammasi" kategoriyasini ko'rsatish
+      setCategories([]);
+    } finally {
+      setLoading(false);
     }
-  ];
+  };
 
   const sortOptions = [
     { value: 'default', label: 'Standart tartib', icon: '📋' },
@@ -89,6 +67,33 @@ const CategoryFilter = ({ selectedCategory, onCategoryChange, showFilters = fals
     return count;
   };
 
+  // Loading holati
+  if (loading) {
+    return (
+      <div className="category-filter-container">
+        <div className="loading-categories">
+          <div className="loading-spinner"></div>
+          <p>Kategoriyalar yuklanmoqda...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Xato holati - backenddan kategoriya olinmagan
+  if (error && categories.length === 0) {
+    return (
+      <div className="category-filter-container">
+        <div className="error-message">
+          <p>❌ Kategoriyalar mavjud emas</p>
+          <p className="error-detail">Iltimos, backend server ishlayotganligiga ishonch hosil qiling</p>
+          <button onClick={fetchCategories} className="retry-btn">
+            Qayta urinish
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="category-filter-container">
       {/* Main Category Filter */}
@@ -99,9 +104,13 @@ const CategoryFilter = ({ selectedCategory, onCategoryChange, showFilters = fals
         </div>
         
         <div className="categories-grid">
+          {/* "Hammasi" kategoriyasi - har doim mavjud */}
+          
+
+          {/* Faqat backenddan kelgan kategoriyalar */}
           {categories.map(category => (
             <div
-              key={category.name}
+              key={category._id || category.id}
               className={`category-card ${selectedCategory === category.name ? 'active' : ''}`}
               onClick={() => onCategoryChange(category.name)}
             >
@@ -109,7 +118,7 @@ const CategoryFilter = ({ selectedCategory, onCategoryChange, showFilters = fals
               <div className="category-info">
                 <h4 className="category-name">{category.name}</h4>
                 <p className="category-description">{category.description}</p>
-                <span className="product-count">{category.count} mahsulot</span>
+                <span className="product-count">{category.count || 0} mahsulot</span>
               </div>
               <div className="selection-indicator">
                 {selectedCategory === category.name && '✓'}
@@ -117,6 +126,14 @@ const CategoryFilter = ({ selectedCategory, onCategoryChange, showFilters = fals
             </div>
           ))}
         </div>
+
+        {/* Agar backenddan hech qanday kategoriya kelmasa */}
+        {categories.length === 0 && !error && (
+          <div className="no-categories-message">
+            <p>📁 Hozircha kategoriyalar mavjud emas</p>
+            <p>Admin panel orqali kategoriya qo'shing</p>
+          </div>
+        )}
       </div>
 
       {/* Advanced Filters */}

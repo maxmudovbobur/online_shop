@@ -1,45 +1,37 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import '../styles/Services.css';
 
 const Services = () => {
-  const services = [
-    {
-      icon: '🚜',
-      title: 'Fermerlar bilan Hamkorlik',
-      description: 'Mahalliy fermerlar bilan bevosita hamkorlik qilamiz',
-      features: ['To\'g\'ridan-to\'g\'ri sotib olish', 'Adolatli narxlar', 'Uzoq muddatli shartnomalar']
-    },
-    {
-      icon: '🚚',
-      title: 'Tez Yetkazib Berish',
-      description: 'Buyurtmalarni 24 soat ichida yetkazib beramiz',
-      features: ['Toshkent bo\'ylab bepul yetkazish', 'O\'zbekiston bo\'ylab yetkazish', 'Kunlik yangi mahsulotlar']
-    },
-    {
-      icon: '💼',
-      title: 'Korporativ Xizmatlar',
-      description: 'Kompaniyalar uchun maxsus yechimlar',
-      features: ['Ommaviy buyurtmalar', 'Shartnomalı xizmat', 'Hisobot va analitika']
-    },
-    {
-      icon: '🎁',
-      title: 'Sovg`a Kartalari',
-      description: 'Sevimlilaringizga tabiiy sovg\'alar',
-      features: ['Raqamli sovg\'a kartalari', 'Maxsus to\'plamlar', 'Korporativ sovg\'alar']
-    },
-    {
-      icon: '🌱',
-      title: 'Ekologik Maslahat',
-      description: 'Sog\'lom ovqatlanish bo\'yicha maslahat',
-      features: ['Dietologlar maslahati', 'Retseptlar', 'Ovqatlanish rejalari']
-    },
-    {
-      icon: '📦',
-      title: 'Oborka Xizmati',
-      description: 'Maxsus oborka va qadoqlash',
-      features: ['Sovg\'a oborkasi', 'Korporativ to\'plamlar', 'Maxsus qadoqlash']
-    }
-  ];
+  const [services, setServices] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  // Backenddan ma'lumotlarni olish
+  useEffect(() => {
+    const fetchServices = async () => {
+      try {
+        const response = await fetch('http://localhost:2004/server/getServices');
+        const data = await response.json();
+        setServices(data);
+        setLoading(false);
+      } catch (error) {
+        console.error('Xatolik:', error);
+        setLoading(false);
+      }
+    };
+
+    fetchServices();
+  }, []);
+
+  // Loading holati
+  if (loading) {
+    return (
+      <div className="services-page">
+        <div className="container">
+          <div className="loading">Yuklanmoqda...</div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="services-page">
@@ -51,14 +43,18 @@ const Services = () => {
 
         <div className="services-grid">
           {services.map((service, index) => (
-            <div key={index} className="service-card">
+            <div key={service.id || index} className="service-card">
               <div className="service-icon">{service.icon}</div>
               <h3>{service.title}</h3>
               <p className="service-description">{service.description}</p>
               <ul className="service-features">
-                {service.features.map((feature, idx) => (
-                  <li key={idx}>✓ {feature}</li>
-                ))}
+                {service.features && Array.isArray(service.features) ? (
+                  service.features.map((feature, idx) => (
+                    <li key={idx}>✓ {feature}</li>
+                  ))
+                ) : service.features ? (
+                  <li>✓ {service.features}</li>
+                ) : null}
               </ul>
               <button className="service-btn">Batafsil</button>
             </div>

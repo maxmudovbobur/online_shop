@@ -1,0 +1,614 @@
+/* AuthModal.css - Namangan AgroMarket Global versiya */
+.namangan-auth-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* Namangan tabiat zarralari animatsiyasi */
+.namangan-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.namangan-particle {
+  position: absolute;
+  animation: floatUp linear infinite;
+  filter: drop-shadow(0 0 5px rgba(255, 183, 3, 0.5));
+}
+
+@keyframes floatUp {
+  0% {
+    bottom: -50px;
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    bottom: 110%;
+    opacity: 0;
+    transform: rotate(360deg);
+  }
+}
+
+/* Namangan fon animatsiyasi */
+.namangan-bg-animation {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.namangan-waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+}
+
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(82, 183, 136, 0.15) 0px,
+    rgba(82, 183, 136, 0.15) 2px,
+    transparent 2px,
+    transparent 100px
+  );
+  animation: waveMove 8s linear infinite;
+}
+
+.wave1 { animation-duration: 6s; opacity: 0.5; }
+.wave2 { animation-duration: 8s; opacity: 0.3; width: 120%; left: -10%; }
+.wave3 { animation-duration: 10s; opacity: 0.2; width: 140%; left: -20%; }
+
+@keyframes waveMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100px); }
+}
+
+.namangan-sun {
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255, 183, 3, 0.3), transparent);
+  border-radius: 50%;
+  animation: sunGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes sunGlow {
+  0% { transform: scale(1); opacity: 0.3; }
+  100% { transform: scale(1.3); opacity: 0.6; }
+}
+
+/* Asosiy modal */
+.namangan-auth-modal {
+  position: relative;
+  z-index: 1;
+  width: 90%;
+  max-width: 500px;
+  background: linear-gradient(145deg, rgba(27, 67, 50, 0.95), rgba(18, 45, 34, 0.98));
+  backdrop-filter: blur(20px);
+  border-radius: 40px;
+  padding: 35px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 183, 3, 0.2);
+  transform: scale(0.9);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.namangan-auth-modal.animate-in {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Yopish tugmasi */
+.namangan-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.namangan-close-btn:hover {
+  background: rgba(255, 183, 3, 0.3);
+  transform: rotate(90deg);
+}
+
+/* Header */
+.namangan-modal-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.namangan-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.logo-icon {
+  font-size: 2.5rem;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.logo-text {
+  font-size: 1.8rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, #ffb703, #52b788);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo-location {
+  font-size: 0.9rem;
+  background: rgba(255, 183, 3, 0.2);
+  padding: 4px 10px;
+  border-radius: 20px;
+  color: #ffb703;
+}
+
+.namangan-header-badge {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px 15px;
+  border-radius: 30px;
+  display: inline-block;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Title */
+.namangan-modal-title {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.title-icon {
+  margin-right: 10px;
+  display: inline-block;
+  animation: spin 0.5s ease;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.namangan-modal-subtitle {
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 25px;
+}
+
+/* Messages */
+.namangan-error-message,
+.namangan-success-message {
+  padding: 12px 15px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.namangan-error-message {
+  background: rgba(220, 53, 69, 0.15);
+  border: 1px solid rgba(220, 53, 69, 0.3);
+  color: #ff6b6b;
+}
+
+.namangan-success-message {
+  background: rgba(82, 183, 136, 0.15);
+  border: 1px solid rgba(82, 183, 136, 0.3);
+  color: #52b788;
+}
+
+/* Floating form groups */
+.namangan-form-group {
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.floating-group {
+  position: relative;
+}
+
+.floating-input {
+  width: 100%;
+  padding: 16px 15px 8px 40px;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  border-radius: 15px;
+  font-size: 1rem;
+  color: white;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.floating-input:focus {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.floating-label {
+  position: absolute;
+  left: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  padding: 0 5px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.label-icon {
+  font-size: 1rem;
+}
+
+.floating-input:focus ~ .floating-label,
+.floating-input:not(:placeholder-shown) ~ .floating-label {
+  top: 0;
+  transform: translateY(-50%);
+  font-size: 0.7rem;
+  color: #ffb703;
+  background: linear-gradient(145deg, rgba(27, 67, 50, 0.95), rgba(18, 45, 34, 0.98));
+  padding: 0 8px;
+  left: 35px;
+}
+
+.input-border {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ffb703, #52b788);
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.floating-input:focus ~ .input-border {
+  width: 100%;
+  left: 0;
+}
+
+/* Form footer */
+.namangan-form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.namangan-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.namangan-checkbox input {
+  display: none;
+}
+
+.checkmark {
+  width: 18px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  display: inline-block;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.namangan-checkbox input:checked + .checkmark {
+  background: #ffb703;
+}
+
+.namangan-checkbox input:checked + .checkmark::after {
+  content: "✓";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #1b4332;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.forgot-password {
+  background: none;
+  border: none;
+  color: #ffb703;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+/* Submit button */
+.namangan-submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #ffb703, #fb8500);
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #1b4332;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.namangan-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 183, 3, 0.3);
+}
+
+.namangan-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-icon {
+  font-size: 1.2rem;
+}
+
+.loading-spinner {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+/* Profile section */
+.namangan-profile-section {
+  margin-top: 10px;
+}
+
+.profile-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 10px;
+}
+
+.namangan-profile-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  background: rgba(255, 183, 3, 0.1);
+  border: 1px solid rgba(255, 183, 3, 0.3);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.namangan-profile-btn:hover {
+  background: rgba(255, 183, 3, 0.2);
+  transform: scale(1.02);
+}
+
+.profile-avatar {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #ffb703, #fb8500);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #1b4332;
+}
+
+.profile-info {
+  flex: 1;
+  text-align: left;
+}
+
+.profile-name {
+  display: block;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.profile-label {
+  display: block;
+  color: #ffb703;
+  font-size: 0.7rem;
+}
+
+.profile-arrow {
+  color: #ffb703;
+  font-size: 0.8rem;
+}
+
+.namangan-logout-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(220, 53, 69, 0.2);
+  border: 1px solid rgba(220, 53, 69, 0.3);
+  border-radius: 15px;
+  color: #ff6b6b;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.namangan-logout-btn:hover {
+  background: rgba(220, 53, 69, 0.3);
+}
+
+.profile-greeting {
+  text-align: right;
+  margin-bottom: 8px;
+}
+
+.namangan-badge {
+  background: rgba(82, 183, 136, 0.2);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  color: #52b788;
+}
+
+/* Switch */
+.namangan-auth-switch {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.switch-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.switch-divider span:first-child,
+.switch-divider span:last-child {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.divider-text {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.namangan-auth-switch p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+}
+
+.switch-mode-btn {
+  background: none;
+  border: none;
+  color: #ffb703;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 8px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.switch-mode-btn:hover {
+  text-decoration: underline;
+  transform: translateX(3px);
+}
+
+/* Footer */
+.namangan-modal-footer {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.namangan-stats {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 15px;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.namangan-contact {
+  text-align: center;
+  font-size: 0.7rem;
+  color: #52b788;
+  font-family: monospace;
+}
+
+/* Responsive */
+@media (max-width: 560px) {
+  .namangan-auth-modal {
+    padding: 25px;
+    width: 95%;
+  }
+  
+  .namangan-modal-title {
+    font-size: 1.5rem;
+  }
+  
+  .namangan-stats {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}

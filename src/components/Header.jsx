@@ -1,8 +1,20 @@
 import React from 'react';
 import '../styles/Header.css';
 
-const Header = ({ cartItems, onCartClick, onNavigate, currentPage }) => {
+const Header = ({ cartItems, onCartClick, onNavigate, currentPage, user, onAuthClick, onSignOut }) => {
   const cartItemsCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+
+  // Ism va familiyadan bosh harflarini olish
+  const getInitials = () => {
+    if (!user || !user.name) return "U";
+    
+    const nameParts = user.name.split(' ');
+    if (nameParts.length === 1) {
+      return nameParts[0].charAt(0).toUpperCase();
+    } else {
+      return (nameParts[0].charAt(0) + nameParts[nameParts.length - 1].charAt(0)).toUpperCase();
+    }
+  };
 
   return (
     <header className="header">
@@ -46,6 +58,24 @@ const Header = ({ cartItems, onCartClick, onNavigate, currentPage }) => {
         </nav>
 
         <div className="header-actions">
+          {/* YANGI: Auth bo'limi */}
+          {user ? (
+            <div className="user-menu">
+              <button 
+                className="profile-btn"
+                onClick={onAuthClick}
+                title={`${user.name}\n${user.email}\n${user.phone || 'Telefon kiritilmagan'}`}
+              >
+                <span className="profile-avatar">{getInitials()}</span>
+                <span className="profile-name">{user.name.split(' ')[0]}</span>
+              </button>
+            </div>
+          ) : (
+            <button className="auth-btn" onClick={onAuthClick}>
+              Kirish
+            </button>
+          )}
+          
           <button className="cart-btn" onClick={onCartClick}>
             🛒 Savat ({cartItemsCount})
           </button>
